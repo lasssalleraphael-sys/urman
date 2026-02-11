@@ -76,7 +76,7 @@ const Pricing = () => {
               {/* CTA */}
               <a
                 href="#"
-                className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-medium font-inter transition-all duration-300 mb-6 ${
+                className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-medium font-inter transition-all duration-300 ${ 
                   plan.highlighted
                     ? 'bg-[#F97316] text-white hover:bg-[#EA6C0E] shadow-md shadow-orange-200/40'
                     : 'border border-[#1A1A1A] text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white'
@@ -88,12 +88,14 @@ const Pricing = () => {
 
               {/* Save badge for highlighted plan */}
               {plan.saveBadge && (
-                <div className="inline-flex items-center justify-center mb-5">
+                <div className="flex items-center justify-center mt-3 mb-3">
                   <span className="text-[12px] font-medium text-[#F97316] bg-[#FFF0E0] px-3 py-1 rounded-full font-inter">
                     {plan.saveBadge}
                   </span>
                 </div>
               )}
+
+              {!plan.saveBadge && <div className="mb-6" />}
 
               {/* Features */}
               <div className="border-t border-[#F0F0F0] pt-5">
