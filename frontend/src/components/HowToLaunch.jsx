@@ -29,7 +29,10 @@ const HowToLaunch = () => {
         </motion.div>
 
         {/* Steps */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 relative">
+          {/* Connector lines */}
+          <div className="hidden md:block absolute top-[28px] left-[20%] right-[20%] h-px border-t border-dashed border-[#D5D5D5]" />
+          
           {howToLaunchData.steps.map((step, index) => (
             <motion.div
               key={index}
@@ -37,15 +40,16 @@ const HowToLaunch = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="text-center md:text-left"
+              className="text-center relative"
             >
-              <div className="text-[13px] font-semibold text-[#BCBCBC] mb-4 font-inter uppercase tracking-wider">
-                Step {step.number}
+              {/* Step number circle */}
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-[#E8E8E8] bg-white text-[14px] font-semibold text-[#1A1A1A] font-inter mb-5 relative z-10">
+                {step.number}
               </div>
               <h3 className="text-[20px] font-semibold text-[#1A1A1A] mb-3 font-inter">
                 {step.title}
               </h3>
-              <p className="text-[14px] leading-[1.6] text-[#888] font-inter">
+              <p className="text-[14px] leading-[1.6] text-[#888] font-inter max-w-[280px] mx-auto">
                 {step.description}
               </p>
             </motion.div>
